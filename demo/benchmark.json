@@ -1,0 +1,363 @@
+{
+  "recordedAt": "2026-12-28T23:24:57.898Z",
+  "clipCount": 15,
+  "escalations": 1,
+  "threshold": 0.78,
+  "adaptive": {
+    "calls": 24,
+    "latencyMs": 395582,
+    "inputSeconds": 115.96599999999998,
+    "credits": 0.6888501779999999,
+    "costUsd": 0.17221254449999998,
+    "correct": 15
+  },
+  "alwaysGaze": {
+    "calls": 15,
+    "latencyMs": 288969,
+    "inputSeconds": 70.666,
+    "credits": 1.4133200000000001,
+    "costUsd": 0.35333000000000003,
+    "correct": 14
+  },
+  "rows": [
+    {
+      "id": "circuit-close",
+      "lesson": "circuit",
+      "expected": "close switch",
+      "models": [
+        "iris.5.glimpse",
+        "iris.5.glance"
+      ],
+      "adaptiveText": "Please close the switch now, so the power can flow through the circuit.",
+      "gazeText": "Please close the switch now, so the electricity can flow through the circuit.",
+      "adaptiveLatencyMs": 38813,
+      "gazeLatencyMs": 31519,
+      "adaptiveCredits": 0.078547178,
+      "gazeCredits": 0.13466,
+      "escalated": false,
+      "adaptiveCorrect": true,
+      "gazeCorrect": true,
+      "needsConfirmation": false
+    },
+    {
+      "id": "circuit-open",
+      "lesson": "circuit",
+      "expected": "open switch",
+      "models": [
+        "iris.5.glimpse",
+        "iris.5.glance",
+        "iris.5.gaze"
+      ],
+      "adaptiveText": "Please open the door now so the electricity stops flowing through the circuit.",
+      "gazeText": "Please open the door now so the electricity stops flowing through the circuit.",
+      "adaptiveLatencyMs": 70112,
+      "gazeLatencyMs": 28635,
+      "adaptiveCredits": 0.205829,
+      "gazeCredits": 0.13,
+      "escalated": true,
+      "adaptiveCorrect": true,
+      "gazeCorrect": true,
+      "needsConfirmation": true
+    },
+    {
+      "id": "circuit-resistance",
+      "lesson": "circuit",
+      "expected": "increase resistance",
+      "models": [
+        "iris.5.glimpse",
+        "iris.5.glance"
+      ],
+      "adaptiveText": "Please increase my resistance to watching the light and see what happens.",
+      "gazeText": "Please increase my resistance to watching the light and see what happens.",
+      "adaptiveLatencyMs": 26543,
+      "gazeLatencyMs": 18612,
+      "adaptiveCredits": 0.0454974,
+      "gazeCredits": 0.078,
+      "escalated": false,
+      "adaptiveCorrect": true,
+      "gazeCorrect": true,
+      "needsConfirmation": true
+    },
+    {
+      "id": "circuit-voltage",
+      "lesson": "circuit",
+      "expected": "double voltage",
+      "models": [
+        "iris.5.glimpse",
+        "iris.5.glance"
+      ],
+      "adaptiveText": "Make it twice as strong. We need more power from electricity.",
+      "gazeText": "To make the battery twice as strong, we need more power from the battery.",
+      "adaptiveLatencyMs": 30764,
+      "gazeLatencyMs": 15242,
+      "adaptiveCredits": 0.046664,
+      "gazeCredits": 0.08,
+      "escalated": false,
+      "adaptiveCorrect": true,
+      "gazeCorrect": true,
+      "needsConfirmation": true
+    },
+    {
+      "id": "circuit-short",
+      "lesson": "circuit",
+      "expected": "short circuit",
+      "models": [
+        "iris.5.glimpse",
+        "iris.5.glance"
+      ],
+      "adaptiveText": "Connect the two lines directly together, and I want to see the electricity take the shortcut.",
+      "gazeText": "Connect the two wires directly together. I want to see electricity take the shortcut.",
+      "adaptiveLatencyMs": 28293,
+      "gazeLatencyMs": 15902,
+      "adaptiveCredits": 0.051330400000000005,
+      "gazeCredits": 0.08800000000000001,
+      "escalated": false,
+      "adaptiveCorrect": true,
+      "gazeCorrect": true,
+      "needsConfirmation": true
+    },
+    {
+      "id": "solar-mars",
+      "lesson": "solar",
+      "expected": "zoom Mars",
+      "models": [
+        "iris.5.glimpse"
+      ],
+      "adaptiveText": "Please zoom in on Mars. I want to see the red slides.",
+      "gazeText": "Please zoom in on Mars. I want to see the red planet.",
+      "adaptiveLatencyMs": 15766,
+      "gazeLatencyMs": 16697,
+      "adaptiveCredits": 0.014665200000000001,
+      "gazeCredits": 0.08800000000000001,
+      "escalated": false,
+      "adaptiveCorrect": true,
+      "gazeCorrect": true,
+      "needsConfirmation": false
+    },
+    {
+      "id": "solar-pause",
+      "lesson": "solar",
+      "expected": "pause orbit",
+      "models": [
+        "iris.5.glimpse"
+      ],
+      "adaptiveText": "Please pause the orbit. I'm waiting for the duty to stop moving for a while.",
+      "gazeText": "Please pause the orbit. I'm waiting for the duty to stop moving for a moment.",
+      "adaptiveLatencyMs": 14388,
+      "gazeLatencyMs": 19428,
+      "adaptiveCredits": 0.0143319,
+      "gazeCredits": 0.086,
+      "escalated": false,
+      "adaptiveCorrect": true,
+      "gazeCorrect": true,
+      "needsConfirmation": false
+    },
+    {
+      "id": "solar-tilt",
+      "lesson": "solar",
+      "expected": "show earth tilt",
+      "models": [
+        "iris.5.glimpse",
+        "iris.5.glance"
+      ],
+      "adaptiveText": "Please show us Earth, because I want to understand why we have different seasons.",
+      "gazeText": "Please show me the Earth. I want to understand why we have different seasons.",
+      "adaptiveLatencyMs": 32346,
+      "gazeLatencyMs": 16067,
+      "adaptiveCredits": 0.055611822000000005,
+      "gazeCredits": 0.09534000000000001,
+      "escalated": false,
+      "adaptiveCorrect": true,
+      "gazeCorrect": true,
+      "needsConfirmation": true
+    },
+    {
+      "id": "solar-gravity",
+      "lesson": "solar",
+      "expected": "compare gravity",
+      "models": [
+        "iris.5.glimpse"
+      ],
+      "adaptiveText": "Please compare gravity, and I want to see how much I will weigh on each planet.",
+      "gazeText": "Please compare gravities. I want to see how much I would weigh on each planet.",
+      "adaptiveLatencyMs": 14377,
+      "gazeLatencyMs": 16523,
+      "adaptiveCredits": 0.0159984,
+      "gazeCredits": 0.096,
+      "escalated": false,
+      "adaptiveCorrect": true,
+      "gazeCorrect": true,
+      "needsConfirmation": false
+    },
+    {
+      "id": "solar-reset",
+      "lesson": "solar",
+      "expected": "reset view",
+      "models": [
+        "iris.5.glimpse",
+        "iris.5.glance"
+      ],
+      "adaptiveText": "Going back to the beginning, show me all the nature again.",
+      "gazeText": "Let's go back to the beginning, and I'll show you all the principles again.",
+      "adaptiveLatencyMs": 27445,
+      "gazeLatencyMs": 15426,
+      "adaptiveCredits": 0.0419976,
+      "gazeCredits": 0.07200000000000001,
+      "escalated": false,
+      "adaptiveCorrect": true,
+      "gazeCorrect": false,
+      "needsConfirmation": true
+    },
+    {
+      "id": "water-heat",
+      "lesson": "water",
+      "expected": "increase heat",
+      "models": [
+        "iris.5.glimpse"
+      ],
+      "adaptiveText": "Increase the heat, and I might see more water from the ocean.",
+      "gazeText": "Please increase the heat. I might see more water rising from the ocean.",
+      "adaptiveLatencyMs": 13557,
+      "gazeLatencyMs": 18103,
+      "adaptiveCredits": 0.014108589,
+      "gazeCredits": 0.08466,
+      "escalated": false,
+      "adaptiveCorrect": true,
+      "gazeCorrect": true,
+      "needsConfirmation": false
+    },
+    {
+      "id": "water-rain",
+      "lesson": "water",
+      "expected": "trigger rain",
+      "models": [
+        "iris.5.glimpse"
+      ],
+      "adaptiveText": "To start raining, I wait to see the waterfall from the clouds.",
+      "gazeText": "Please start raining. I'm waiting to see the water falling from the clouds.",
+      "adaptiveLatencyMs": 13124,
+      "gazeLatencyMs": 16874,
+      "adaptiveCredits": 0.014441889000000001,
+      "gazeCredits": 0.08666,
+      "escalated": false,
+      "adaptiveCorrect": true,
+      "gazeCorrect": true,
+      "needsConfirmation": false
+    },
+    {
+      "id": "water-freeze",
+      "lesson": "water",
+      "expected": "freeze runoff",
+      "models": [
+        "iris.5.glimpse"
+      ],
+      "adaptiveText": "Please freeze to run off. I may see the lobsters turning into ice.",
+      "gazeText": "Please freeze the runoff. I want to see it turn into ice.",
+      "adaptiveLatencyMs": 18997,
+      "gazeLatencyMs": 21688,
+      "adaptiveCredits": 0.016665,
+      "gazeCredits": 0.1,
+      "escalated": false,
+      "adaptiveCorrect": true,
+      "gazeCorrect": true,
+      "needsConfirmation": false
+    },
+    {
+      "id": "water-condensation",
+      "lesson": "water",
+      "expected": "highlight condensation",
+      "models": [
+        "iris.5.glimpse"
+      ],
+      "adaptiveText": "Please show me how water vapor forms.",
+      "gazeText": "Please show me how water vapor forms.",
+      "adaptiveLatencyMs": 16787,
+      "gazeLatencyMs": 18631,
+      "adaptiveCredits": 0.0159984,
+      "gazeCredits": 0.096,
+      "escalated": false,
+      "adaptiveCorrect": true,
+      "gazeCorrect": true,
+      "needsConfirmation": false
+    },
+    {
+      "id": "water-reset",
+      "lesson": "water",
+      "expected": "reset cycle",
+      "models": [
+        "iris.5.glimpse",
+        "iris.5.glance"
+      ],
+      "adaptiveText": "Please reset the signs; I'm going to start talking again from the beginning.",
+      "gazeText": "Please reset. I may start talking again from the beginning.",
+      "adaptiveLatencyMs": 34270,
+      "gazeLatencyMs": 19622,
+      "adaptiveCredits": 0.0571634,
+      "gazeCredits": 0.098,
+      "escalated": false,
+      "adaptiveCorrect": true,
+      "gazeCorrect": true,
+      "needsConfirmation": true
+    }
+  ],
+  "pricing": {
+    "usdPerCredit": 0.25,
+    "creditsPerSecond": {
+      "iris.5.glimpse": 0.003333,
+      "iris.5.glance": 0.008333,
+      "iris.5.gaze": 0.02
+    },
+    "basis": "Derived from GET /v1/usage?group_by=model"
+  },
+  "accountUsageAtRecording": [
+    {
+      "api_key": null,
+      "credits": 2.529,
+      "end_time": 1798502400,
+      "input_seconds": 126.39900000000002,
+      "line": null,
+      "modality": null,
+      "model": "iris.5.gaze",
+      "requests": 28,
+      "reviewed_seconds": 0,
+      "start_time": 1798416000
+    },
+    {
+      "api_key": null,
+      "credits": 1.056,
+      "end_time": 1798502400,
+      "input_seconds": 126.39900000000002,
+      "line": null,
+      "modality": null,
+      "model": "iris.5.glance",
+      "requests": 28,
+      "reviewed_seconds": 0,
+      "start_time": 1798416000
+    },
+    {
+      "api_key": null,
+      "credits": 0.421,
+      "end_time": 1798502400,
+      "input_seconds": 126.399,
+      "line": null,
+      "modality": null,
+      "model": "iris.5.glimpse",
+      "requests": 28,
+      "reviewed_seconds": 0,
+      "start_time": 1798416000
+    },
+    {
+      "api_key": null,
+      "credits": 3.836,
+      "end_time": 1798502400,
+      "input_seconds": 143.85,
+      "line": null,
+      "modality": null,
+      "model": "slg.3.md",
+      "requests": 43,
+      "reviewed_seconds": 0,
+      "start_time": 1798416000
+    }
+  ],
+  "limitations": "Synthetic avatar clips only. No human signing accuracy is claimed. Adaptive latency is the sum of sequential recorded calls. Correctness means the recognized transcript maps to the expected deterministic lesson command."
+}
