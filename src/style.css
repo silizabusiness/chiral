@@ -156,3 +156,17 @@ textarea{resize:vertical;margin-bottom:8px}input::placeholder{color:#858a94}
 .confirmation-signing{display:flex;align-items:center;gap:14px;margin:10px 0;padding:6px 10px;background:#101216;border:1px solid var(--line);border-radius:10px}
 .confirmation-signing video{width:180px;height:105px;object-fit:contain;border-radius:6px;background:#08090b}
 .confirmation-signing span{font:11px ui-monospace,monospace;color:#fbbf24;letter-spacing:.05em}
+
+/* Mobile QA: keep the header nav and the intro dialog inside the phone viewport */
+@media (max-width: 480px) {
+  .topbar { max-width: 100%; }
+  .main-nav { min-width: 0; max-width: 100%; }
+  .main-nav button { min-width: 0; flex: 1 1 0; white-space: normal; padding: 8px 6px; line-height: 1.2; }
+  .intro-backdrop { width: 100%; max-width: 100%; padding: 12px; box-sizing: border-box; }
+  .intro { min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box; padding: 14px 14px 16px; }
+  .intro h1 { font-size: 30px; }
+  .intro-logo { width: 72px; height: 72px; }
+  .intro-features { grid-template-columns: 1fr; gap: 8px; margin: 14px 0; }
+  .intro-features > div { padding: 10px 8px; }
+  .intro-features > div { min-width: 0; }
+}
