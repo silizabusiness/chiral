@@ -1,3 +1,27 @@
+<p align="center"><img src="media/readme-hero.jpg" alt="CHIRAL public demo: a spatial ASL science classroom" width="100%"></p>
+
+<p align="center"><strong>A Deaf teacher signs the lesson, and the science, the signing and the captions stay in the same field of view.</strong></p>
+
+<p align="center">
+  <a href="https://silizabusiness.github.io/chiral/"><img src="https://img.shields.io/badge/Live_demo-0ea5e9?style=for-the-badge" alt="Live demo"></a>
+  <a href="https://youtu.be/k2-7otoPzDo"><img src="https://img.shields.io/badge/Video-e11d48?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video on YouTube"></a>
+  <a href="https://silizabusiness.github.io/chiral/demo/benchmark.json"><img src="https://img.shields.io/badge/IRIS_5_benchmark-f5b942?style=for-the-badge" alt="IRIS 5 benchmark"></a>
+</p>
+
+**Demo video (YouTube):** https://youtu.be/k2-7otoPzDo
+
+### Verify in 30 seconds
+
+| # | Check | Open | What you should see |
+|---|---|---|---|
+| 1 | Live demo (no login, no camera) | [silizabusiness.github.io/chiral](https://silizabusiness.github.io/chiral/) | The recorded classroom: three 3D science lessons driven by signed commands, with captions beside the object being discussed |
+| 2 | Demo video | [youtu.be/k2-7otoPzDo](https://youtu.be/k2-7otoPzDo) | The narrated walkthrough on the Pau Pérez YouTube channel |
+| 3 | Sign-Speak IRIS 5 benchmark | [demo/benchmark.json](https://silizabusiness.github.io/chiral/demo/benchmark.json) | Recorded live measurements: the adaptive glimpse, glance and gaze cascade maps 15/15 clips at an estimated $0.172, versus 14/15 at $0.353 for always-gaze |
+| 4 | Benchmark source in the repo | [public/demo/benchmark.json](https://github.com/silizabusiness/chiral/blob/main/public/demo/benchmark.json) | The same recorded measurements, committed with the code |
+| 5 | License | [LICENSE](https://github.com/silizabusiness/chiral/blob/main/LICENSE) | MIT |
+
+---
+
 <p align="center"><img src="public/chiral-logo.png" alt="CHIRAL logo" width="180"></p>
 
 <h1 align="center">CHIRAL</h1>
