@@ -15,7 +15,7 @@ export function Studio(p:Shared & {onDelete:()=>void}) {
  async function exp(format:"srt"|"vtt"|"json") {
   try {
    const r=await raw("/api/export/"+format+(filter?"?lesson="+lesson:""));
-   download("chiral-"+(filter?lesson:"session")+"."+format,await r.text(),format==="json"?"application/json":"text/plain");
+   const filename="chiral-"+(filter?lesson:"session")+"."+format;download(filename,await r.text(),format==="json"?"application/json":"text/plain");p.notify("Exported "+filename);
   }catch(e){p.notify(e instanceof Error?e.message:"Export failed.","error");}
  }
  return <div className="wide-panel">

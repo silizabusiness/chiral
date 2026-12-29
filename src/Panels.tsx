@@ -15,7 +15,8 @@ function PrivateVideo({id}:{id:string}) {
  return url?<video className="reply-video" src={url} controls autoPlay muted playsInline/>:null;
 }
 
-export function Questions(p:Shared) {
+export function Questions(p:Shared & {onReply:(text:string,lesson:Shared["lesson"])=>void}) {
+ const [showQuestionVideo,setShowQuestionVideo]=useState(false);
  const {state,lesson,clips,mode,busy}=p;
  const [text,setText]=useState("");
  const [selected,setSelected]=useState<string|null>(null);
@@ -46,7 +47,7 @@ export function Questions(p:Shared) {
       }
      }
     }
-    await p.refresh();setReply("");p.notify("Reply sent to the student.");
+    await p.refresh();setReply("");setSelected(null);setShowQuestionVideo(false);p.onReply(reply,lesson);p.notify("Reply sent to the student.");
    }catch(e){p.notify(e instanceof Error?e.message:"Could not send reply.","error");}
    finally{setSending(false);}
   };
@@ -55,7 +56,8 @@ export function Questions(p:Shared) {
 
  return <div>
   <div className="panel-heading"><span className="eyebrow">TWO-WAY COMMUNICATION</span><h2>Student questions</h2><p>Students ask in ASL. Teachers answer with a signing avatar.</p></div>
-  {questionClip&&<button className="btn full" disabled={busy||pending||lesson!==questionClip.lesson} onClick={()=>void p.run({clipId:questionClip.id},{purpose:"question"})}><Play size={15}/>Play signed student question</button>}
+  {questionClip&&<button className="btn full" disabled={busy||pending||lesson!==questionClip.lesson} onClick={()=>{setShowQuestionVideo(true);void p.run({clipId:questionClip.id},{purpose:"question"});}}><Play size={15}/>Play signed student question</button>}
+   {questionClip&&showQuestionVideo&&lesson===questionClip.lesson&&<div className="question-signing"><div className="eyebrow">STUDENT · SIGNED QUESTION</div><video className="student-question-video" src={questionClip.video} poster={questionClip.poster} autoPlay muted loop playsInline controls aria-label="Student asking a question in ASL"/></div>}
   {questionClip&&lesson!==questionClip.lesson&&<p className="fine">The recorded student question is available in Electric Circuit Lab.</p>}
   <div className="spacer"/>
   <Capture {...{health:p.health,consent:!!state.consent}} disabled={busy||pending} requestConsent={p.requestConsent} onVideo={video=>void p.run({video},{purpose:"question"})} onError={m=>p.notify(m,"error")} registerStop={()=>{}}/>
@@ -68,7 +70,7 @@ export function Questions(p:Shared) {
   {questions.map(q=><article className={"question "+(q.status==="dismissed"?"dismissed":"")} key={q.id}>
    <div className="question-meta"><span>{LESSONS[q.lesson].short}</span><span className={"pill "+q.status}>{q.status}</span></div>
    <p>{q.text}</p><small className="muted">{q.source==="live"?"LIVE IRIS 5 API":q.source==="replay"?"REPLAY":"Typed question"}</small>
-   {q.reply&&<div className="reply"><div className="eyebrow">{q.reply.source==="live"?"LIVE SIGN-SPEAK AVATAR":q.reply.source==="replay"?"RECORDED SIGN-SPEAK AVATAR":"TEXT REPLY"}</div><p>{q.reply.text}</p>{q.reply.video&&<video className="reply-video" src={q.reply.video} controls muted playsInline/>}{q.reply.mediaId&&<PrivateVideo id={q.reply.mediaId}/>}</div>}
+   {q.reply&&<div className="reply"><div className="eyebrow">{q.reply.source==="live"?"LIVE SIGN-SPEAK AVATAR":q.reply.source==="replay"?"RECORDED SIGN-SPEAK AVATAR":"TEXT REPLY"}</div><p>{q.reply.text}</p>{q.reply.video&&<video key={q.id+":"+q.reply.createdAt} className="reply-video" src={q.reply.video} poster={replies.find(c=>c.video===q.reply?.video)?.poster} ref={el=>{if(el)el.muted=true;}} onLoadedData={e=>{void e.currentTarget.play().catch(()=>{});}} autoPlay loop controls muted playsInline aria-label={"Teacher reply in ASL: "+q.reply.text}/>}{q.reply.mediaId&&<PrivateVideo id={q.reply.mediaId}/>}</div>}
    {selected===q.id?<div className="reply-editor">
     <label className="field-label" htmlFor={"reply-"+q.id}>Teacher reply</label>
     <textarea id={"reply-"+q.id} rows={3} maxLength={1000} value={reply} onChange={e=>setReply(e.target.value)} placeholder="Write your answer…"/>

@@ -222,7 +222,12 @@ export class ClassroomScene {
    this.box(sw,[.12,.45,.5],ti,[x,1.02,0]);
   }
   const lever=new THREE.Group();lever.position.set(-.85,1.05,0);sw.add(lever);
-  this.box(lever,[1.8,.12,.18],copper,[.85,0,0]);
+  lever.rotation.z=1.15;
+  const leverMat=new THREE.MeshStandardMaterial({color:0xf0b45c,metalness:.45,roughness:.3,emissive:0x6b3b08,emissiveIntensity:.45});
+  this.box(lever,[1.8,.22,.28],leverMat,[.85,0,0]);
+  const switchStatus=new THREE.MeshBasicMaterial({color:0xef4444});
+  this.box(sw,[1.9,.08,.16],switchStatus,[0,.44,.46]);
+  sw.scale.setScalar(1.45);
   const handle=this.cyl(lever,.16,.16,.65,new THREE.MeshStandardMaterial({color:0xe8a23a,roughness:.35,metalness:.2}),[1.85,.12,0]);
   handle.rotation.z=Math.PI/2;
 
@@ -272,7 +277,9 @@ export class ClassroomScene {
   for(let i=0;i<=100;i++){const t=i/100;fp.push(new THREE.Vector3(-.35+t*.7,1.85+Math.sin(t*Math.PI*12)*.12,Math.cos(t*Math.PI*12)*.12));}
   this.mesh(lamp,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(fp),100,.035,8,false),filamentMat);
   for(const x of [-.35,.35])this.tube(lamp,[new THREE.Vector3(x*.5,.8,0),new THREE.Vector3(x,1.85,0)],.025,ti);
-  const glow=this.sprite(lamp,0xffb938,4,[0,1.85,0],0);
+  const glow=this.sprite(lamp,0xffb938,5.2,[0,1.85,0],0);
+  const coreMat=new THREE.MeshBasicMaterial({color:0xffd477,transparent:true,opacity:0,depthWrite:false});
+  const lampCore=this.mesh(lamp,new THREE.SphereGeometry(.57,32,24),coreMat,[0,1.85,0]);lampCore.castShadow=false;
   const light=new THREE.PointLight(0xffb547,0,9,1.5);light.position.set(0,1.9,0);lamp.add(light);
 
   // Fuse and central glass diagnostic plate.
@@ -289,19 +296,25 @@ export class ClassroomScene {
   g.add(electrons);
   const dummy=new THREE.Object3D();let phase=0;
   const anchors={
-   battery:this.anchor(g,[-4.5,3.3,0]),switch:this.anchor(g,[-.4,1.5,-2.2]),
+   battery:this.anchor(g,[-4.5,3.3,0]),switch:this.anchor(g,[-.4,2.4,-2.2]),
    resistor:this.anchor(g,[4.5,1.5,0]),ammeter:this.anchor(g,[-1.65,2.6,2.2]),
    lamp:this.anchor(g,[1.8,2.9,2.2]),overview:this.anchor(g,[0,1,0])
   };
   battery.userData.pick="battery";sw.userData.pick="switch";resistor.userData.pick="resistor";ammeter.userData.pick="ammeter";lamp.userData.pick="lamp";
   let shortFlash=0,wasShort=false;
-  return {group:g,anchors,labels:[
+  const circuitLabels=[
    {id:"battery",text:"Battery",object:anchors.battery},{id:"switch",text:"Knife switch",object:anchors.switch},
    {id:"resistor",text:"Resistor",object:anchors.resistor},{id:"ammeter",text:"Ammeter",object:anchors.ammeter},{id:"lamp",text:"Lamp",object:anchors.lamp}
-  ],camera:[0,11.5,14.8],target:[0,.5,0],update:(state,dt)=>{
+  ];
+  return {group:g,anchors,labels:circuitLabels,camera:[0,11.5,14.8],target:[0,.5,0],update:(state,dt)=>{
    if(state.lesson!=="circuit")return;
    const p=circuitPhysics(state);
-   lever.rotation.z=THREE.MathUtils.lerp(lever.rotation.z,state.closed?0:-.65,1-Math.exp(-dt*10));
+   const targetAngle=state.closed?0:1.15;
+   lever.rotation.z=dt===0?targetAngle:THREE.MathUtils.lerp(lever.rotation.z,targetAngle,1-Math.exp(-dt*16));
+   if(Math.abs(lever.rotation.z-targetAngle)<.01)lever.rotation.z=targetAngle;
+   switchStatus.color.setHex(state.closed&&!state.tripped?0x34d399:0xef4444);
+   circuitLabels[1].text=state.tripped?"Knife switch · FUSE TRIPPED":state.closed?"Knife switch · CLOSED":"Knife switch · OPEN";
+   circuitLabels[4].text=p.current>0?"Lamp · ON":"Lamp · OFF";
    phase=(phase+dt*p.current*.12)%1;
    for(let i=0;i<count;i++) {
     const point=path.getPointAt((i/count+phase)%1);
@@ -310,7 +323,9 @@ export class ClassroomScene {
    electrons.instanceMatrix.needsUpdate=true;
    const brightness=p.current>0?.25+.75*p.brightness:0;
    filamentMat.emissiveIntensity=brightness*5;
-   glow.material.opacity=brightness*.85;light.intensity=brightness*18;
+   glow.material.opacity=Math.min(1,brightness*1.15);light.intensity=brightness*24;
+   coreMat.opacity=p.current>0?.65+.35*p.brightness:0;lampCore.visible=p.current>0;
+   wireMat.emissive.setHex(p.current>0?0x164e63:0x000000);wireMat.emissiveIntensity=p.current>0?.8:0;
    const angle=(Math.min(p.current,8)/8);
    // Dial starts at 144 degrees and sweeps clockwise through 252 degrees.
    const a=Math.PI*.8+angle*Math.PI*1.4;
@@ -343,7 +358,7 @@ export class ClassroomScene {
   }
   this.cyl(g,.18,.4,1.5,ti,[0,-.65,0]);
   const sun=this.mesh(g,new THREE.SphereGeometry(1.25,64,48),new THREE.MeshBasicMaterial({map:planetTexture("sun"),color:0xffd28a}));
-  this.sprite(g,0xffa333,5.8,[0,0,0],.8);this.sprite(g,0xff6b00,9,[0,0,0],.25);
+  sun.name='solar-sun';this.sprite(g,0xffa333,5.8,[0,0,0],.8).name='solar-sun';this.sprite(g,0xff6b00,9,[0,0,0],.25).name='solar-sun';
   const sunLight=new THREE.PointLight(0xffe4b5,65,0,1.1);g.add(sunLight);
   const anchors:Record<string,THREE.Object3D>={sun:this.anchor(g,[0,0,0]),overview:this.anchor(g,[0,0,0])};
   const labels:{id:string;text:string;object:THREE.Object3D}[]=[{id:"sun",text:"Sun",object:anchors.sun}];
@@ -585,11 +600,32 @@ export class ClassroomScene {
   const b=this.built;
   const f=focus??(this.state.lesson==="solar"?this.state.focus:"overview");
   if(this.state.lesson==="solar"&&f!=="overview"&&b.anchors[f]) {
+   this.scene.updateMatrixWorld(true);
    const p=b.anchors[f].getWorldPosition(new THREE.Vector3());
    const planet=PLANETS.find(p=>p.id===f);
-   const distance=f==="sun"?7:f==="saturn"?7.5:Math.max(5.5,(planet?.size??.4)*9);
+   const distance=f==="sun"?7:f==="saturn"?6.8:f==="jupiter"?6:Math.max(2.8,(planet?.size??.4)*7.5);
+   const toSun=new THREE.Vector3(-p.x,0,-p.z).normalize();
+   let best=p.clone().add(new THREE.Vector3(0,distance*.6,distance*.8)),bestScore=-Infinity;
+   for(let i=0;i<24;i++) {
+    const angle=i*Math.PI*2/24;
+    const horizontal=new THREE.Vector3(Math.cos(angle),0,Math.sin(angle));
+    const direction=new THREE.Vector3(horizontal.x*.78,.62,horizontal.z*.78).normalize();
+    const camera=p.clone().addScaledVector(direction,distance);
+    let score=f==="sun"?horizontal.z:(1-Math.abs(horizontal.dot(toSun)-.45))*1.8;
+    score+=horizontal.dot(new THREE.Vector3(.38,0,.925))*.35;
+    for(const [id,obj] of Object.entries(b.anchors)) {
+     if(id===f||id==="overview")continue;
+     const o=obj.getWorldPosition(new THREE.Vector3());
+     const radius=id==="sun"?1.5:id==="saturn"?1.65:(PLANETS.find(q=>q.id===id)?.size??.4);
+     const closest=new THREE.Line3(camera,p).closestPointToPoint(o,true,new THREE.Vector3());
+     const separation=closest.distanceTo(o);
+     if(separation<radius+1.4)score-=8*(radius+1.4-separation);
+     if(camera.distanceTo(o)<radius+2)score-=10;
+    }
+    if(score>bestScore){bestScore=score;best=camera;}
+   }
    this.desiredTarget.copy(p);
-   this.desiredPos.copy(p).add(new THREE.Vector3(distance*.35,distance*.38,distance*.86));
+   this.desiredPos.copy(best);
   } else {
    this.desiredPos.set(...b.camera);this.desiredTarget.set(...b.target);
   }
@@ -617,7 +653,8 @@ export class ClassroomScene {
  }
  private loop(now:number) {
   if(this.disposed)return;
-  const dt=Math.min(.05,(now-this.last)/1000);this.last=now;this.time+=dt;
+  // Use elapsed time so visual state stays correct even when frame rates are low.
+  const dt=Math.min(1,Math.max(0,(now-this.last)/1000));this.last=now;this.time+=dt;
   if(this.built&&this.state) {
    this.built.update(this.state,dt,this.time);
    const s=this.state;
@@ -637,12 +674,34 @@ export class ClassroomScene {
     this.camera.position.lerp(this.desiredPos,k);this.controls.target.lerp(this.desiredTarget,k);
     if(this.camera.position.distanceTo(this.desiredPos)<.015)this.transitioning=false;
    }
-   this.controls.update();this.renderer.render(this.scene,this.camera);
+   this.controls.update();
    const b=this.built;
+   if(s.lesson==="solar") {
+    for(const [id,obj] of Object.entries(b.anchors)) {
+     if(id==="overview")continue;
+     let visible=true;
+     if(s.focus!=="overview"&&id!==s.focus) {
+      const focus=b.anchors[s.focus].getWorldPosition(new THREE.Vector3());
+      const o=obj.getWorldPosition(new THREE.Vector3());
+      const cam=this.camera.position;
+      const toFocus=focus.sub(cam);
+      const len=toFocus.length();
+      const dir=toFocus.divideScalar(Math.max(len,.0001));
+      const rel=o.clone().sub(cam);
+      const along=rel.dot(dir);
+      const perpendicular=rel.addScaledVector(dir,-along).length();
+      const radius=id==="sun"?1.5:id==="saturn"?1.65:(PLANETS.find(q=>q.id===id)?.size??.4);
+      if((along>-radius&&along<len&&perpendicular<radius+.65)||cam.distanceTo(o)<radius+1)visible=false;
+     }
+     obj.visible=visible;
+     if(id==="sun")b.group.children.forEach(child=>{if(child.name==="solar-sun")child.visible=visible;});
+    }
+   }
+   this.renderer.render(this.scene,this.camera);
    this.onFrame?.((id)=>{
     const o=b.anchors[id]??b.anchors.overview;
     const p=o.getWorldPosition(new THREE.Vector3()).project(this.camera);
-    return {x:(p.x*.5+.5)*this.host.clientWidth,y:(-p.y*.5+.5)*this.host.clientHeight,visible:p.z<1&&p.z>-1};
+    return {x:(p.x*.5+.5)*this.host.clientWidth,y:(-p.y*.5+.5)*this.host.clientHeight,visible:o.visible&&p.z<1&&p.z>-1};
    },b.labels);
   }
   this.frame=requestAnimationFrame(this.loop);

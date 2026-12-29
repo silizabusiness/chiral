@@ -14,6 +14,7 @@ export function Viewport({state,caption,onPick,reduced,showLabels}:{state:SceneS
  const lineRef=useRef<SVGLineElement>(null);
  const dotRef=useRef<SVGCircleElement>(null);
  const cap=useRef(caption);cap.current=caption;
+ const sceneRef=useRef(state);sceneRef.current=state;
  const pick=useRef(onPick);pick.current=onPick;
  const [error,setError]=useState("");
  const labels=useRef(new Map<string,HTMLDivElement>());
@@ -35,7 +36,9 @@ export function Viewport({state,caption,onPick,reduced,showLabels}:{state:SceneS
     if(!el){el=document.createElement("div");el.className="object-label";layer.current?.appendChild(el);labels.current.set(item.id,el);}
     const p=project(item.id);
     if(el.textContent!==item.text)el.textContent=item.text;
-    el.style.transform="translate("+p.x+"px,"+(p.y+16)+"px) translateX(-50%)";
+    const sc=sceneRef.current;
+    const focused=sc.lesson==="solar"&&sc.focus!=="overview"&&item.id===sc.focus;
+    el.style.transform="translate("+p.x+"px,"+(p.y+(focused?115:16))+"px) translateX(-50%)";
     el.style.display=p.visible&&p.x>0&&p.x<w&&p.y>0&&p.y<h?"":"none";
     el.classList.toggle("active",item.id===cap.current.target);
    }
@@ -44,7 +47,8 @@ export function Viewport({state,caption,onPick,reduced,showLabels}:{state:SceneS
    const el=captionRef.current;
    if(el) {
     const cw=el.offsetWidth,ch=el.offsetHeight;
-    let x=p.x+38,y=p.y-ch-35;
+    const solarFocus=sceneRef.current.lesson==="solar"&&sceneRef.current.focus!=="overview";
+    let x=p.x+(solarFocus?145:38),y=p.y-ch-35;
     if(x+cw>w-12)x=p.x-cw-38;
     x=Math.max(12,Math.min(w-cw-12,x));
     y=Math.max(65,Math.min(h-ch-65,y));

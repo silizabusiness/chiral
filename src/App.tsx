@@ -176,7 +176,7 @@ export default function App() {
  async function exportFile(format:"srt"|"vtt") {
   try {
    const text=await (await raw("/api/export/"+format)).text();
-   const {download}=await import("./api");download("chiral-captions."+format,text,format==="vtt"?"text/vtt":"application/x-subrip");
+   const {download}=await import("./api");const name="chiral-captions."+format;download(name,text,format==="vtt"?"text/vtt":"application/x-subrip");notify("Exported "+name);
   }catch(e){notify(e instanceof Error?e.message:"Export failed.","error");}
  }
 
@@ -303,7 +303,7 @@ export default function App() {
          <div className="input-row"><input id="typed" value={typed} onChange={e=>setTyped(e.target.value)} placeholder={actions[0].command} maxLength={300}/><button className="btn" disabled={busy||!!pending||!typed.trim()} aria-label="Apply typed command"><ArrowRight size={16}/></button></div>
         </form>
        </div>
-       <div hidden={tab!=="questions"}><Questions {...shared}/></div>
+       <div hidden={tab!=="questions"}><Questions {...shared} onReply={(text,l)=>setCaption({text,target:state.scenes[l].focus,status:"TEACHER · ASL REPLY"})}/></div>
        <div hidden={tab!=="quiz"}><Quiz {...shared} manual={manual}/></div>
       </div>
      </aside>
@@ -318,6 +318,7 @@ export default function App() {
    <span className="eyebrow">CHECK BEFORE {pending.purpose==="quiz"?"SCORING":"CONTINUING"}</span>
    <h2 id="confirm-title">Confirm the recognized signing</h2>
    <p>{pending.reasons.join(". ")||"The recognition needs your confirmation."}. Nothing has changed yet.</p>
+   {pending.purpose!=="lesson"&&activeClip&&<div className="confirmation-signing"><video src={activeClip.video} poster={activeClip.poster} autoPlay muted loop playsInline aria-label="Student signing to confirm"/><span>STUDENT · {pending.purpose==="quiz"?"SIGNED ANSWER":"SIGNED QUESTION"}</span></div>}
    <div className="confirm-stages">{pending.stages.map((s,i)=><button key={i} onClick={()=>setConfirmText(s.text)}><span>{s.model}</span><strong>{s.text||"(no text)"}</strong><small>{s.confidence===null?"No confidence":Math.round(s.confidence*100)+"% confidence"}</small></button>)}</div>
    <label className="field-label" htmlFor="confirmation">Transcript to use</label>
    <textarea id="confirmation" value={confirmText} onChange={e=>setConfirmText(e.target.value)} rows={3}/>

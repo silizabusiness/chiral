@@ -8,7 +8,8 @@ export function Quiz(p:Shared & {manual:(action:string)=>Promise<void>}) {
  const {state,lesson,busy,clips}=p;
  const questions=QUIZZES.filter(q=>q.lesson===lesson);
  const [index,setIndex]=useState(0);
- useEffect(()=>setIndex(0),[lesson]);
+ const [showSigned,setShowSigned]=useState(false);
+ useEffect(()=>{setIndex(0);setShowSigned(false);},[lesson]);
  const q=questions[index];
  const performed=state.quiz.performed.includes(q.id);
  const answer=state.quiz.answers.find(a=>a.questionId===q.id);
@@ -28,7 +29,7 @@ export function Quiz(p:Shared & {manual:(action:string)=>Promise<void>}) {
  }
  return <div>
   <div className="panel-heading"><span className="eyebrow">CHECK YOUR UNDERSTANDING</span><h2>Interactive assessment</h2><p>Perform each experiment, observe the result, then answer in ASL or select an option.</p></div>
-  <div className="quiz-nav">{questions.map((item,i)=>{const a=state.quiz.answers.find(a=>a.questionId===item.id);return <button key={item.id} className={(i===index?"active ":"")+(a?(a.correct?"correct":"incorrect"):"")} onClick={()=>setIndex(i)}>Question {i+1}{a&&(a.correct?<Check size={13}/>:<X size={13}/>)}</button>;})}</div>
+  <div className="quiz-nav">{questions.map((item,i)=>{const a=state.quiz.answers.find(a=>a.questionId===item.id);return <button key={item.id} className={(i===index?"active ":"")+(a?(a.correct?"correct":"incorrect"):"")} onClick={()=>{setIndex(i);setShowSigned(false);}}>Question {i+1}{a&&(a.correct?<Check size={13}/>:<X size={13}/>)}</button>;})}</div>
   <div className="score"><span>{LESSONS[lesson].short}</span><strong>{correct} / {questions.length}</strong></div>
   <div className={"quiz-task "+(performed?"done":"")}>
    <span className="eyebrow">{performed?"EXPERIMENT COMPLETED":"STEP 1 · EXPERIMENT"}</span>
@@ -39,9 +40,10 @@ export function Quiz(p:Shared & {manual:(action:string)=>Promise<void>}) {
   <h3 className="quiz-question">{q.prompt}</h3>
   <div className="choice-list">{q.options.map(o=><button key={o.id} className={"quiz-option "+(answer?(o.id===q.correct?"correct":o.id===answer.answer?"incorrect":""):"")} disabled={!performed||!!answer||busy||pending} onClick={()=>void p.act("/api/quiz/answer",{questionId:q.id,answer:o.text})}><span>{o.id.toUpperCase()}</span>{o.text}</button>)}</div>
   {answer&&<div className={"feedback "+(answer.correct?"correct":"incorrect")} role="status"><strong>{answer.correct?"Correct":"Not quite"}</strong><p>{q.explanation}</p></div>}
+  {clip&&showSigned&&!answer&&q.id==="c2"&&<div className="question-signing"><div className="eyebrow">STUDENT · SIGNED ANSWER</div><video className="student-question-video" src={clip.video} poster={clip.poster} autoPlay muted loop playsInline controls aria-label="Student answering in ASL"/></div>}
   {!answer&&<div className="quiz-sign">
    <span className="eyebrow">OR ANSWER IN ASL</span>
-   {clip&&q.id==="c2"&&<button className="btn full" disabled={!performed||busy||pending} onClick={()=>void p.run({clipId:clip.id},{purpose:"quiz",questionId:q.id})}><Play size={15}/>Play signed answer</button>}
+   {clip&&q.id==="c2"&&<button className="btn full" disabled={!performed||busy||pending} onClick={()=>{setShowSigned(true);void p.run({clipId:clip.id},{purpose:"quiz",questionId:q.id});}}><Play size={15}/>Play signed answer</button>}
    <Capture health={p.health} consent={!!state.consent} disabled={!performed||busy||pending} requestConsent={p.requestConsent} onVideo={video=>void p.run({video},{purpose:"quiz",questionId:q.id})} onError={m=>p.notify(m,"error")} registerStop={()=>{}}/>
    <p className="fine"><ShieldCheck size={13}/>Uncertain or conflicting answers require confirmation before scoring.</p>
   </div>}
